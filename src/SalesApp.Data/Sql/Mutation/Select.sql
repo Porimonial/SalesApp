@@ -1,0 +1,1 @@
+SELECT * FROM {0} ORDER BY {1} DESC;
