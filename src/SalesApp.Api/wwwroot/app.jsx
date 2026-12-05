@@ -1152,6 +1152,7 @@ function ExpensesForm({ lookups, notify, reload }) {
   const [recognized, setRecognized] = useState([]);
   const [rawText, setRawText] = useState("");
   const [receiptPath, setReceiptPath] = useState("");
+  const [bulkText, setBulkText] = useState("");
 
   const pickReceipt = (event) => {
     const file = event.target.files && event.target.files[0];
@@ -1186,6 +1187,46 @@ function ExpensesForm({ lookups, notify, reload }) {
       else notify(`Распознано позиций: ${data.lines.length}. Проверьте и сохраните.`);
     } catch (e) { notify(e.message, "error"); }
     finally { setRecognizing(false); }
+  };
+
+  const parseExpenseText = () => {
+    const source = String(bulkText || "").replace(/\r/g, "\n").split("\n");
+    const result = [];
+    for (const raw of source) {
+      let line = raw.trim();
+      if (!line) continue;
+      line = line.replace(/^[\s·•*\-–—]+/, "").trim();
+      line = line.replace(/^\d+[\.)]\s*/, "").trim();
+      if (!line) continue;
+
+      let m = line.match(/^(.*?)[\s\u00A0]*[—\-–:=][\s\u00A0]*(\d[\d\s\u00A0]*[.,]\d{2})\s*(?:₽|руб(?:\.|лей)?|р\.?)?\s*$/i);
+      if (!m) m = line.match(/^(.*?)[\s\u00A0]+(\d[\d\s\u00A0]*[.,]\d{2})\s*(?:₽|руб(?:\.|лей)?|р\.?)?\s*$/i);
+      if (!m) m = line.match(/^(.*?)[\s\u00A0]*[—\-–:=][\s\u00A0]*(\d[\d\s\u00A0]*)\s*(?:₽|руб(?:\.|лей)?|р\.?)\s*$/i);
+      if (!m) continue;
+
+      let name = String(m[1] || "").trim().replace(/[\s\u00A0]*[—\-–:=]\s*$/, "").trim();
+      const amount = Number(String(m[2] || "").replace(/[\s\u00A0]/g, "").replace(",", "."));
+      if (!name || !(amount > 0)) continue;
+
+      result.push({
+        key: result.length + 1 + Math.random(),
+        include: true,
+        name,
+        quantity: 1,
+        unit: "шт.",
+        amount: Math.round(amount * 100) / 100,
+        rawText: raw
+      });
+    }
+
+    if (!result.length) {
+      notify("Не удалось найти позиции в тексте. Формат строки: название — сумма", "error");
+      return;
+    }
+    setRecognized(result);
+    setReceiptPath("");
+    setRawText(bulkText);
+    notify(`Распознано позиций из текста: ${result.length}. Проверьте и сохраните.`);
   };
 
   const updateRecognized = (key, field, value) => {
@@ -1244,6 +1285,20 @@ function ExpensesForm({ lookups, notify, reload }) {
   return (
     <div className="grid two-col">
       <div>
+        <Section title="Распознавание расходов из текста" subtitle="Вставьте большой список покупок — каждая строка станет отдельным расходом">
+          <div className="form-grid">
+            <div className="field">
+              <label>Текст с расходами</label>
+              <textarea rows={10} style={{ minHeight: 180 }} value={bulkText} onChange={(e) => setBulkText(e.target.value)} placeholder={"Например:\n· Творог Нижняя Тавда обезжи [М+] 2279 — 99.99 ₽\n· Яйцо куриное С1 упак. 10шт — 84.99 ₽"} />
+              <span className="field-hint">Формат: «название — сумма». Количество по умолчанию 1 шт., дата — выбранная дата выше. После распознавания проверьте строки и сохраните выбранные.</span>
+            </div>
+            <div className="form-actions">
+              <button className="btn primary" type="button" onClick={parseExpenseText} disabled={!bulkText.trim()}>Распознать расходы из текста</button>
+              {recognized.length > 0 && <button className="btn ghost" type="button" onClick={addRecognizedRow}>+ Строка</button>}
+            </div>
+          </div>
+        </Section>
+
         <Section title="Фото чека (автораспознавание)" subtitle="Загрузите фото чека — позиции распознаются и сохранятся как отдельные строки расходов">
           <div className="form-grid">
             <div className="field">

@@ -17,3 +17,4 @@ C:\Users\Xellop\AppData\Local\Temp\opencode\salesapp-build\SalesApp.Data.pdb
 C:\Users\Xellop\AppData\Local\Temp\opencode\salesapp-build-final\SalesApp.Data.deps.json
 C:\Users\Xellop\AppData\Local\Temp\opencode\salesapp-build-final\SalesApp.Data.dll
 C:\Users\Xellop\AppData\Local\Temp\opencode\salesapp-build-final\SalesApp.Data.pdb
+C:\Users\Xellop\Desktop\SalesApp\src\SalesApp.Data\obj\Debug\net5.0\SalesApp.Data.sourcelink.json

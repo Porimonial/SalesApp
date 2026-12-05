@@ -45,7 +45,6 @@ C:\Users\Xellop\Desktop\SalesApp\src\SalesApp.Api\obj\Debug\net5.0\staticwebasse
 C:\Users\Xellop\Desktop\SalesApp\src\SalesApp.Api\obj\Debug\net5.0\staticwebassets\msbuild.buildTransitive.SalesApp.Api.props
 C:\Users\Xellop\Desktop\SalesApp\src\SalesApp.Api\obj\Debug\net5.0\refint\SalesApp.Api.dll
 C:\Users\Xellop\AppData\Local\Temp\opencode\salesapp-build\appsettings.json
-C:\Users\Xellop\AppData\Local\Temp\opencode\salesapp-build\SalesApp.Api.StaticWebAssets.xml
 C:\Users\Xellop\AppData\Local\Temp\opencode\salesapp-build\SalesApp.Api.exe
 C:\Users\Xellop\AppData\Local\Temp\opencode\salesapp-build\SalesApp.Api.deps.json
 C:\Users\Xellop\AppData\Local\Temp\opencode\salesapp-build\SalesApp.Api.runtimeconfig.json
@@ -67,3 +66,10 @@ C:\Users\Xellop\Desktop\SalesApp\src\SalesApp.Api\bin\Debug\net5.0\x86\tesseract
 C:\Users\Xellop\Desktop\SalesApp\src\SalesApp.Api\bin\Debug\net5.0\x64\leptonica-1.82.0.dll
 C:\Users\Xellop\Desktop\SalesApp\src\SalesApp.Api\bin\Debug\net5.0\x64\tesseract50.dll
 C:\Users\Xellop\Desktop\SalesApp\src\SalesApp.Api\bin\Debug\net5.0\Tesseract.dll
+C:\Users\Xellop\Desktop\SalesApp\src\SalesApp.Api\obj\Debug\net5.0\SalesApp.Api.sourcelink.json
+C:\Users\Xellop\AppData\Local\Temp\opencode\salesapp-build\tessdata\eng.traineddata
+C:\Users\Xellop\AppData\Local\Temp\opencode\salesapp-build\tessdata\rus.traineddata
+C:\Users\Xellop\AppData\Local\Temp\opencode\salesapp-build\x86\leptonica-1.82.0.dll
+C:\Users\Xellop\AppData\Local\Temp\opencode\salesapp-build\x86\tesseract50.dll
+C:\Users\Xellop\AppData\Local\Temp\opencode\salesapp-build\x64\leptonica-1.82.0.dll
+C:\Users\Xellop\AppData\Local\Temp\opencode\salesapp-build\x64\tesseract50.dll
