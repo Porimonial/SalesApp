@@ -201,8 +201,6 @@ function Dashboard({ version, onNavigate }) {
                       <th className="num">Свободно</th>
                       <th className="num">В заказах</th>
                       <th className="num">На складе</th>
-                      <th>Самая ранняя дата производства</th>
-                      <th>Срок годности</th>
                       <th className="num">Цена</th>
                       <th className="num">Стоимость</th>
                     </tr>
@@ -215,8 +213,6 @@ function Dashboard({ version, onNavigate }) {
                         <td className="num"><strong>{num(item.freeQuantity ?? item.quantity)}</strong></td>
                         <td className="num">{num(item.reservedQuantity || 0)}</td>
                         <td className="num">{num(item.quantity)}</td>
-                        <td className="nowrap">{fmtDate(item.earliestProductionDate)}</td>
-                        <td className="nowrap">{fmtDate(item.nearestExpirationDate)}</td>
                         <td className="num">{item.latestPrice == null ? "—" : money(item.latestPrice)}</td>
                         <td className="num">{money(item.estimatedValue)}</td>
                       </tr>
