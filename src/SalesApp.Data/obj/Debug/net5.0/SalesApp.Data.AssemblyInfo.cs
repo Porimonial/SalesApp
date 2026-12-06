@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SalesApp.Data")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+97cf5782ca04ac5ada10405364b01784d56b7491")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8b6e1274ae16c8cea8288dca827e0db1ee864c1f")]
 [assembly: System.Reflection.AssemblyProductAttribute("SalesApp.Data")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SalesApp.Data")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

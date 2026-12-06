@@ -27,42 +27,45 @@ namespace SalesApp.Api.Services
             var grouped = new Dictionary<int, StockItemDto>();
             foreach (var row in rows)
             {
-                var produced = ToInt(row["Produced"]);
-                var sold = ToInt(row["Sold"]);
-                var writtenOff = ToInt(row["WrittenOff"]);
-                var remaining = produced - sold - writtenOff;
-                if (remaining < 0) continue;
+				if (ToInt(row["ProductTypeId"]) != 13)  /*Убрал с главной меренговый рулет*/
+				{
+					var produced = ToInt(row["Produced"]);
+					var sold = ToInt(row["Sold"]);
+					var writtenOff = ToInt(row["WrittenOff"]);
+					var remaining = produced - sold - writtenOff;
+					if (remaining < 0) continue;
 
-                var productId = ToInt(row["ProductTypeId"]);
-                if (!grouped.TryGetValue(productId, out var item))
-                {
-                    var price = prices.TryGetValue(productId, out var p) ? p : (double?)null;
-                    item = new StockItemDto
-                    {
-                        ProductTypeId = productId,
-                        ProductName = ToStringOrEmpty(row["ProductName"]),
-                        Unit = ToStringOrEmpty(row["Unit"]),
-                        PhotoPath = ToStringOrEmpty(row["PhotoPath"]),
-                        EarliestProductionDate = ToStringOrEmpty(row["ProductionDate"]),
-                        NearestExpirationDate = ToStringOrEmpty(row["ExpirationDate"]),
-                        LatestPrice = price
-                    };
-                    grouped[productId] = item;
-                }
+					var productId = ToInt(row["ProductTypeId"]);
+					if (!grouped.TryGetValue(productId, out var item))
+					{
+						var price = prices.TryGetValue(productId, out var p) ? p : (double?)null;
+						item = new StockItemDto
+						{
+							ProductTypeId = productId,
+							ProductName = ToStringOrEmpty(row["ProductName"]),
+							Unit = ToStringOrEmpty(row["Unit"]),
+							PhotoPath = ToStringOrEmpty(row["PhotoPath"]),
+							EarliestProductionDate = ToStringOrEmpty(row["ProductionDate"]),
+							NearestExpirationDate = ToStringOrEmpty(row["ExpirationDate"]),
+							LatestPrice = price
+						};
+						grouped[productId] = item;
+					}
 
-                item.Quantity += remaining;
-                var productionDate = ToStringOrEmpty(row["ProductionDate"]);
-                if (string.CompareOrdinal(productionDate, item.EarliestProductionDate) < 0)
-                {
-                    item.EarliestProductionDate = productionDate;
-                }
-                var expirationDate = ToStringOrEmpty(row["ExpirationDate"]);
-                if (!string.IsNullOrEmpty(expirationDate) &&
-                    (string.IsNullOrEmpty(item.NearestExpirationDate) ||
-                     string.CompareOrdinal(expirationDate, item.NearestExpirationDate) < 0))
-                {
-                    item.NearestExpirationDate = expirationDate;
-                }
+					item.Quantity += remaining;
+					var productionDate = ToStringOrEmpty(row["ProductionDate"]);
+					if (string.CompareOrdinal(productionDate, item.EarliestProductionDate) < 0)
+					{
+						item.EarliestProductionDate = productionDate;
+					}
+					var expirationDate = ToStringOrEmpty(row["ExpirationDate"]);
+					if (!string.IsNullOrEmpty(expirationDate) &&
+						(string.IsNullOrEmpty(item.NearestExpirationDate) ||
+						 string.CompareOrdinal(expirationDate, item.NearestExpirationDate) < 0))
+					{
+						item.NearestExpirationDate = expirationDate;
+					}
+				}
             }
 
             // Изделия без партий (или с полностью распроданными партиями) показываем с нулевым остатком.
@@ -70,17 +73,20 @@ namespace SalesApp.Api.Services
                 SqlResources.Get("Reports/AllProductsWithPhoto"));
             foreach (var product in allProducts)
             {
-                var productId = ToInt(product["Id"]);
-                if (grouped.ContainsKey(productId)) continue;
-                var price = prices.TryGetValue(productId, out var p) ? p : (double?)null;
-                grouped[productId] = new StockItemDto
-                {
-                    ProductTypeId = productId,
-                    ProductName = ToStringOrEmpty(product["Name"]),
-                    Unit = ToStringOrEmpty(product["Unit"]),
-                    PhotoPath = ToStringOrEmpty(product["PhotoPath"]),
-                    LatestPrice = price
-                };
+				if (ToInt(product["Id"]) != 13) /*Убрал с главной меренговый рулет*/
+				{ 
+					var productId = ToInt(product["Id"]);
+					if (grouped.ContainsKey(productId)) continue;
+					var price = prices.TryGetValue(productId, out var p) ? p : (double?)null;
+					grouped[productId] = new StockItemDto
+					{
+						ProductTypeId = productId,
+						ProductName = ToStringOrEmpty(product["Name"]),
+						Unit = ToStringOrEmpty(product["Unit"]),
+						PhotoPath = ToStringOrEmpty(product["PhotoPath"]),
+						LatestPrice = price
+					};
+				}
             }
 
             var items = grouped.Values
