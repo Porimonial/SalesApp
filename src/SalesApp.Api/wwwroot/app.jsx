@@ -794,7 +794,7 @@ function WriteOffsForm({ lookups, notify, reload, version }) {
   const [quantity, setQuantity] = useState("");
   const [comment, setComment] = useState("");
   const [stock, setStock] = useState([]);
-  const [orders, setOrders] = useState([]);
+  const [history, setHistory] = useState([]);
   const [result, setResult] = useState(null);
   const [saving, setSaving] = useState(false);
 
@@ -809,6 +809,29 @@ function WriteOffsForm({ lookups, notify, reload, version }) {
       .catch(() => { if (alive) setStock([]); });
     return () => { alive = false; };
   }, [date, version]);
+
+  useEffect(() => {
+    let alive = true;
+    api("/api/writeoffs")
+      .then((rows) => {
+        if (!alive) return;
+        const list = (rows || []).map((row) => ({
+          id: row.id ?? row.Id,
+          date: row.date ?? row.Date,
+          productTypeId: row.productTypeId ?? row.ProductTypeId,
+          productName: row.productName ?? row.ProductName,
+          batchId: row.batchId ?? row.BatchId,
+          productionDate: row.productionDate ?? row.ProductionDate,
+          quantity: row.quantity ?? row.Quantity,
+          unit: row.unit ?? row.Unit,
+          comment: row.comment ?? row.Comment
+        }));
+        list.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")) || (b.id || 0) - (a.id || 0));
+        setHistory(list);
+      })
+      .catch(() => { if (alive) setHistory([]); });
+    return () => { alive = false; };
+  }, [version]);
 
   const nameOf = (id) => (lookups.ProductTypes.find((p) => p.Id === id) || {}).Name || "—";
   const stockItem = stock.find((s) => s.productTypeId === Number(productTypeId));
@@ -850,8 +873,6 @@ function WriteOffsForm({ lookups, notify, reload, version }) {
       reload();
     } catch (e) { notify(e.message, "error"); }
   };
-
-  const history = [...(lookups.WriteOffs || [])].sort((a, b) => String(b.Date).localeCompare(String(a.Date)) || b.Id - a.Id);
 
   return (
     <div className="grid two-col">
